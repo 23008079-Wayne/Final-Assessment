@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    /* Navigation Header */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      margin: 0;
+    }
+
+    .nav-menu a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: #1e40af;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: left;
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    .hero .tagline {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 1.5rem;
+    }
+
+    /* Problems Section */
+    .problems-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .problems-section h2 {
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .problem-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 16px rgba(30, 64, 175, 0.15);
+    }
+
+    .problem-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .problem-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      color: #1e40af;
+      font-weight: 600;
+    }
+
+    .problem-card p {
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .scholarships-section {
+      width: 100%;
+      max-width: 1200px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #1e40af;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.15);
+    }
+
+    .scholarships-list {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .scholarship-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .scholarship-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(30, 64, 175, 0.15);
+      border-color: #1e40af;
+    }
+
+    .scholarship-card h3 {
+      color: #1e40af;
+      margin: 0 0 1rem 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .scholarship-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .meta-item strong {
+      font-size: 0.75rem;
+      color: #1e40af;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-item span {
+      font-size: 0.9rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .scholarship-eligibility {
+      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #1e40af;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    .scholarship-eligibility strong {
+      color: #1e40af;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .scholarship-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-small {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-check {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-check:hover {
+      background: #059669;
+    }
+
+    .btn-edit {
+      background: #1e40af;
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background: #1e3a8a;
+    }
+
+    .btn-delete {
+      background: #dc2626;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #991b1b;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #999;
+      font-size: 1.1rem;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+    
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .modal-header {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #999;
+      padding: 0;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #333;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #1e40af;
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: #1e40af;
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #1e3a8a;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      background: #e5e7eb;
+      color: #333;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-cancel:hover {
+      background: #d1d5db;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-window {
+        width: calc(100vw - 40px);
+      }
+
+      .logo-text {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo-section">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">ScholarMatch</div>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#ralph">Ralph</a></li>
+        <li><a href="#guidance">Scholarship Application Guidance (WangXin)</a></li>
+        <li><a href="#comparison">Scholarship Comparison (Raelyn)</a></li>
+        <li><a href="#ee-weng">Ee Weng</a></li>
+        <li><a href="#search">Search Scholarships (Aung Myin)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Find Scholarships You Actually Qualify For</h1>
+      <p>Stop wasting time on scholarships you can't get. View our AI-verified scholarship opportunities tailored to your profile.</p>
+      <p class="tagline">Join thousands of students finding scholarships in minutes</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Problems Section -->
+    <div class="problems-section">
+      <h2>The Challenge Students Face</h2>
+      <div class="problems-grid">
+        <div class="problem-card">
+          <div class="problem-icon">📋</div>
+          <h3>Different Requirements</h3>
+          <p>Every scholarship has unique GPA, income, citizenship, and CCA criteria</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📚</div>
+          <h3>Scattered Information</h3>
+          <p>Information is spread across multiple websites and hard to compare</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🤔</div>
+          <h3>Confusing Language</h3>
+          <p>Requirements are written in formal, hard-to-understand terms</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">⏱️</div>
+          <h3>Wasted Time</h3>
+          <p>Students apply for scholarships they're not even eligible for</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Available Scholarships Section -->
+    <div class="main-content">
+      <div class="scholarships-section">
+        <div class="section-header">
+          <h2>Available Scholarships</h2>
+        </div>
+        <div class="scholarships-list" id="scholarshipsList">
+          <div class="empty-state">Loading scholarships...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load scholarships
+    async function loadScholarships() {
+      const list = document.getElementById('scholarshipsList');
+      
+      try {
+        const response = await fetch('/api/scholarships');
+        const data = await response.json();
+
+        if (data.success && data.scholarships.length > 0) {
+          list.innerHTML = data.scholarships.map(sch => createScholarshipCard(sch)).join('');
+        } else {
+          list.innerHTML = '<div class="empty-state">No scholarships available yet</div>';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        list.innerHTML = '<div class="empty-state">Error loading scholarships</div>';
+      }
+    }
+
+    function createScholarshipCard(scholarship) {
+      const deadline = scholarship.deadline ? new Date(scholarship.deadline).toLocaleDateString() : 'No deadline';
+      return `
+        <div class="scholarship-card">
+          <h3>${escapeHtml(scholarship.scholarship_name)}</h3>
+          <div class="scholarship-meta">
+            <div class="meta-item">
+              <strong>Provider:</strong>
+              <span>${escapeHtml(scholarship.provider || 'N/A')}</span>
+            </div>
+            <div class="meta-item">
+              <strong>Education Level:</strong>
+              <span>${escapeHtml(scholarship.education_level || 'N/A')}</span>
+            </div>
+            <div class="meta-item">
+              <strong>Min GPA:</strong>
+              <span>${escapeHtml(scholarship.min_gpa || 'N/A')}</span>
+            </div>
+            <div class="meta-item">
+              <strong>Income Cap:</strong>
+              <span>${escapeHtml(scholarship.income_cap || 'N/A')}</span>
+            </div>
+            <div class="meta-item">
+              <strong>Citizenship:</strong>
+              <span>${escapeHtml(scholarship.citizenship || 'N/A')}</span>
+            </div>
+            <div class="meta-item">
+              <strong>CCA Required:</strong>
+              <span>${escapeHtml(scholarship.cca_required || 'N/A')}</span>
+            </div>
+            <div class="meta-item">
+              <strong>Interest Area:</strong>
+              <span>${escapeHtml(scholarship.interest_area || 'N/A')}</span>
+            </div>
+            <div class="meta-item">
+              <strong>Deadline:</strong>
+              <span>${deadline}</span>
+            </div>
+          </div>
+          <div class="scholarship-eligibility">
+            <strong>Description:</strong> ${escapeHtml(scholarship.raw_description || 'N/A')}
+          </div>
+        </div>
+      `;
+    }
+
+    function editScholarship(scholarshipId) {
+      // Get all scholarships to find the one to edit
+      fetch('/api/scholarships')
+        .then(res => res.json())
+        .then(data => {
+          if (data.success && data.scholarships[scholarshipId]) {
+            const scholarship = data.scholarships[scholarshipId];
+            
+            // Pre-fill the form with scholarship data
+            document.getElementById('scholarshipName').value = scholarship.scholarship_name || '';
+            document.getElementById('scholarshipAmount').value = scholarship.provider || '';
+            document.getElementById('scholarshipProvider').value = scholarship.provider || '';
+            document.getElementById('scholarshipEligibility').value = scholarship.min_gpa || '';
+            document.getElementById('scholarshipDescription').value = scholarship.raw_description || '';
+            document.getElementById('scholarshipDeadline').value = scholarship.deadline || '';
+            document.getElementById('scholarshipWebsite').value = scholarship.link || '';
+            
+            const form = document.getElementById('scholarshipForm');
+            form.dataset.scholarshipId = scholarshipId;
+            form.dataset.isEdit = 'true';
+            
+            document.getElementById('modalTitle').textContent = 'Edit Scholarship';
+            document.getElementById('scholarshipModal').classList.add('active');
+          }
+        })
+        .catch(error => {
+          console.error('Error loading scholarship:', error);
+          alert('Error loading scholarship data');
+        });
+    }
+
+    async function deleteScholarship(scholarshipId) {
+      if (!confirm('Are you sure you want to delete this scholarship?')) return;
+
+      try {
+        const response = await fetch(`/api/scholarships/${scholarshipId}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          alert('✅ Scholarship deleted successfully');
+          loadScholarships();
+        } else {
+          alert('❌ Error deleting scholarship: ' + (data.error || data.message));
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Connection error: ' + error.message);
+      }
+    }
+
+    function openAddScholarshipModal() {
+      document.getElementById('scholarshipForm').reset();
+      document.getElementById('modalTitle').textContent = 'Add New Scholarship';
+      document.getElementById('scholarshipForm').dataset.isEdit = 'false';
+      document.getElementById('scholarshipModal').classList.add('active');
+    }
+
+    function closeScholarshipModal() {
+      document.getElementById('scholarshipModal').classList.remove('active');
+    }
+
+    async function handleScholarshipSubmit(event) {
+      event.preventDefault();
+      
+      const form = document.getElementById('scholarshipForm');
+      const isEdit = form.dataset.isEdit === 'true';
+      
+      const formData = {
+        scholarship_name: document.getElementById('scholarshipName').value,
+        provider: document.getElementById('scholarshipProvider').value,
+        education_level: document.getElementById('scholarshipAmount').value,
+        min_gpa: document.getElementById('scholarshipEligibility').value,
+        income_cap: '',
+        citizenship: '',
+        cca_required: '',
+        interest_area: '',
+        deadline: document.getElementById('scholarshipDeadline').value,
+        link: document.getElementById('scholarshipWebsite').value,
+        raw_description: document.getElementById('scholarshipDescription').value
+      };
+
+      try {
+        let response;
+        
+        if (isEdit) {
+          // Update existing scholarship - full row update
+          const scholarshipId = form.dataset.scholarshipId;
+          response = await fetch(`/api/scholarships/${scholarshipId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+          });
+        } else {
+          // Add new scholarship
+          response = await fetch('/api/scholarships/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+          });
+        }
+
+        const data = await response.json();
+        
+        if (data.success) {
+          alert(`✅ Scholarship ${isEdit ? 'updated' : 'added'} successfully!`);
+          closeScholarshipModal();
+          loadScholarships();
+        } else {
+          alert(`❌ Error ${isEdit ? 'updating' : 'adding'} scholarship: ` + (data.error || data.message));
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Connection error: ' + error.message);
+      }
+    }
+
+    function escapeHtml(text) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // Load scholarships on page load
+    window.addEventListener('load', () => {
+      loadScholarships();
+    });
+
+    // Close modals on outside click
+    window.addEventListener('click', (event) => {
+      const modal = document.getElementById('scholarshipModal');
+      if (event.target === modal) {
+        closeScholarshipModal();
+      }
+    });
+  </script>
+
+  <!-- n8n Chat -->
+    <section class="assistant-section">
+        <div id="n8n-chat"></div>
+ 
+        <link
+            href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
+            rel="stylesheet"
+        />
+ 
+        <script type="module">
+            import { createChat } from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+ 
+            createChat({
+                target: "#n8n-chat",
+                webhookUrl: "https://n8ngc.codeblazar.org/webhook/e872fc00-9abc-41ac-a1f2-d7079223a642/chat"
+            });
+        </script>
+     </section>
+</body>
+</html>
