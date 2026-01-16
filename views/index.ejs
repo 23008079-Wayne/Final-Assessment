@@ -20,64 +20,88 @@
     }
 
     /* Navigation Header */
-    .navbar {
+    .header {
       background: white;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 100;
+      padding: 1rem 0;
+      transition: transform 0.3s ease;
     }
 
-    .nav-container {
-      max-width: 1400px;
-      margin: 0 auto;
+    .header.hide {
+      transform: translateY(-100%);
+    }
+
+    .header-content {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 2rem;
+      padding-right: 5rem;
     }
 
-    .logo-section {
+    /* Logo */
+    .logo {
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo:hover,
+    .logo:focus {
+      text-decoration: none;
+      outline: none;
     }
 
     .logo-icon {
-      width: 50px;
-      height: 50px;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: bold;
-      font-size: 1.2rem;
+      height: 90px;
+      width: auto;
+      display: block;
     }
 
     .logo-text {
-      font-size: 1.5rem;
+      font-size: 22px;
       font-weight: 700;
       color: #1e40af;
-    }
-
-    .nav-menu {
-      display: flex;
-      list-style: none;
-      gap: 2rem;
       margin: 0;
     }
 
-    .nav-menu a {
+    /* Navigation */
+    .nav {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      margin-left: 10rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-list li {
+      flex: 1;
+      text-align: center;
+    }
+
+    .nav-link {
       color: #333;
       text-decoration: none;
       font-weight: 500;
-      font-size: 0.95rem;
       transition: color 0.3s;
+      padding: 0.5rem 0;
+      display: block;
+      font-size: 0.85rem;
     }
 
-    .nav-menu a:hover {
+    .nav-link:hover,
+    .nav-link:focus {
       color: #1e40af;
     }
 
@@ -85,85 +109,161 @@
     .hero {
       background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
       color: white;
-      padding: 4rem 2rem;
+      padding: 8rem 2rem 6rem 2rem;
       text-align: left;
+      margin-top: 140px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      opacity: 0.8;
     }
 
     .hero-content {
       max-width: 1400px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     .hero h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
       line-height: 1.2;
+      letter-spacing: -1px;
     }
 
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       margin-bottom: 0.5rem;
-      opacity: 0.95;
-      line-height: 1.6;
+      opacity: 0.98;
+      line-height: 1.7;
     }
 
     .hero .tagline {
-      font-size: 0.95rem;
-      opacity: 0.85;
+      font-size: 1rem;
+      opacity: 0.9;
       margin-top: 1.5rem;
+      font-weight: 500;
     }
 
     /* Problems Section */
     .problems-section {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 4rem 2rem;
+      padding: 5rem 2rem;
       text-align: center;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 50%, #f0f4ff 100%);
+      border-radius: 20px;
     }
 
     .problems-section h2 {
-      font-size: 2rem;
-      margin-bottom: 3rem;
-      color: #333;
-      font-weight: 600;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #1e40af;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .problems-section > .problems-grid {
+      margin-top: 3rem;
     }
 
     .problems-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
     }
 
     .problem-card {
       background: white;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s, box-shadow 0.3s;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(30, 64, 175, 0.08);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1e40af 0%, #667eea 100%);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
     }
 
     .problem-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 4px 16px rgba(30, 64, 175, 0.15);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(30, 64, 175, 0.2);
+      border-color: #1e40af;
+    }
+
+    .problem-card:hover::before {
+      transform: scaleX(1);
     }
 
     .problem-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .problem-card:nth-child(1) .problem-icon {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+      box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+    }
+
+    .problem-card:nth-child(2) .problem-icon {
+      background: linear-gradient(135deg, #ffd93d 0%, #ffed4e 100%);
+      box-shadow: 0 8px 20px rgba(255, 217, 61, 0.3);
+    }
+
+    .problem-card:nth-child(3) .problem-icon {
+      background: linear-gradient(135deg, #6bcf7f 0%, #95de64 100%);
+      box-shadow: 0 8px 20px rgba(107, 207, 127, 0.3);
+    }
+
+    .problem-card:nth-child(4) .problem-icon {
+      background: linear-gradient(135deg, #4d96ff 0%, #74c0fc 100%);
+      box-shadow: 0 8px 20px rgba(77, 150, 255, 0.3);
     }
 
     .problem-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
       color: #1e40af;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
 
     .problem-card p {
-      color: #666;
-      line-height: 1.6;
+      color: #555;
+      line-height: 1.7;
       margin: 0;
+      font-size: 0.95rem;
     }
 
     .container {
@@ -497,28 +597,32 @@
 </head>
 <body>
   <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <div class="logo-section">
-        <div class="logo-icon">🎓</div>
-        <div class="logo-text">ScholarMatch</div>
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="header-content">
+        <a href="https://raelyn23050595.github.io/ScholarMatch/" class="logo">
+          <img src="images/logo.png" alt="ScholarMatch Logo" class="logo-icon">
+          <h1 class="logo-text">ScholarMatch</h1>
+        </a>
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="https://23018472-tunaungmyin.github.io/C240_AungMyin/" class="nav-link">Search Scholarships<br>(Aung Myin)</a></li>
+            <li><a href="https://raelyn23050595.github.io/ScholarMatch_Raelyn/" class="nav-link">Scholarship Comparison<br>(Raelyn)</a></li>
+            <li><a href="https://tohwangxin.github.io/C240_FA/" class="nav-link">Scholarship Application Guidance<br>(WangXin)</a></li>
+            <li><a href="https://scholarmatch-a13r.onrender.com/#ee-weng" class="nav-link">Scholarship Eligibility Assistance (Ee Weng)</a></li>
+            <li><a href="https://23026439-ralph.github.io/C240-FA/" class="nav-link">Scholarship Fraud Detection (Ralph)</a></li>
+          </ul>
+        </nav>
       </div>
-      <ul class="nav-menu">
-        <li><a href="#ralph">Ralph</a></li>
-        <li><a href="#guidance">Scholarship Application Guidance (WangXin)</a></li>
-        <li><a href="#comparison">Scholarship Comparison (Raelyn)</a></li>
-        <li><a href="#ee-weng">Ee Weng</a></li>
-        <li><a href="#search">Search Scholarships (Aung Myin)</a></li>
-      </ul>
     </div>
-  </nav>
+  </header>
 
   <!-- Hero Section -->
   <div class="hero">
     <div class="hero-content">
-      <h1>Find Scholarships You Actually Qualify For</h1>
-      <p>Stop wasting time on scholarships you can't get. View our AI-verified scholarship opportunities tailored to your profile.</p>
-      <p class="tagline">Join thousands of students finding scholarships in minutes</p>
+      <h1>Check Your Scholarship Eligibility Instantly</h1>
+      <p>Discover which scholarships match your profile. Our eligibility checker analyzes your qualifications against real scholarship requirements in seconds.</p>
+      <p class="tagline">Smart matching • Transparent requirements • Zero guesswork</p>
     </div>
   </div>
 
@@ -526,27 +630,27 @@
   <div class="container">
     <!-- Problems Section -->
     <div class="problems-section">
-      <h2>The Challenge Students Face</h2>
+      <h2>Why Eligibility Checking Matters</h2>
       <div class="problems-grid">
         <div class="problem-card">
-          <div class="problem-icon">📋</div>
-          <h3>Different Requirements</h3>
-          <p>Every scholarship has unique GPA, income, citizenship, and CCA criteria</p>
+          <div class="problem-icon">❓</div>
+          <h3>Unclear Eligibility Criteria</h3>
+          <p>Most scholarships bury requirements in complex documents, leaving students unsure if they qualify</p>
         </div>
         <div class="problem-card">
-          <div class="problem-icon">📚</div>
-          <h3>Scattered Information</h3>
-          <p>Information is spread across multiple websites and hard to compare</p>
+          <div class="problem-icon">⏰</div>
+          <h3>Wasted Application Time</h3>
+          <p>Applying for scholarships you don't qualify for wastes valuable time and energy</p>
         </div>
         <div class="problem-card">
-          <div class="problem-icon">🤔</div>
-          <h3>Confusing Language</h3>
-          <p>Requirements are written in formal, hard-to-understand terms</p>
+          <div class="problem-icon">🔍</div>
+          <h3>Hidden Requirements</h3>
+          <p>GPA minimums, income caps, citizenship requirements - all hidden in fine print</p>
         </div>
         <div class="problem-card">
-          <div class="problem-icon">⏱️</div>
-          <h3>Wasted Time</h3>
-          <p>Students apply for scholarships they're not even eligible for</p>
+          <div class="problem-icon">📊</div>
+          <h3>No Easy Comparison</h3>
+          <p>Comparing eligibility across multiple scholarships is tedious and error-prone</p>
         </div>
       </div>
     </div>
